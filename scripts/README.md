@@ -1,6 +1,6 @@
 ---
 title: Scripts
-description: PowerShell scripts for linting, validation, and security automation
+description: Automation scripts (bash wrappers over PowerShell) for linting, validation, and security
 author: HVE Core Team
 ms.date: 2025-11-05
 ms.topic: reference
@@ -13,7 +13,7 @@ keywords:
 estimated_reading_time: 5
 ---
 
-This directory contains PowerShell scripts for automating linting, validation, and security checks in the `hve-core` repository.
+This directory contains automation scripts with **bash entrypoints** that call the underlying PowerShell implementations for linting, validation, and security checks in the `hve-core` repository.
 
 ## Directory Structure
 
@@ -33,17 +33,20 @@ Development utilities for working with hve-core.
 
 | Script                     | Purpose                                   |
 |----------------------------|-------------------------------------------|
-| `Generate-PrReference.ps1` | Generate PR reference XML for reviews     |
-| `pr-ref-gen.sh`            | Shell wrapper for PR reference generation |
+| `Generate-PrReference.sh`  | Generate PR reference XML for reviews     |
+| `Generate-PrReference.ps1` | PowerShell implementation (called by .sh) |
+| `pr-ref-gen.sh`            | Alias wrapper for PR reference generation |
 
 ## Extension
 
 VS Code extension packaging utilities.
 
-| Script                  | Purpose                                  |
-|-------------------------|------------------------------------------|
-| `Package-Extension.ps1` | Package the VS Code extension            |
-| `Prepare-Extension.ps1` | Prepare extension contents for packaging |
+| Script                  | Purpose                                   |
+|-------------------------|-------------------------------------------|
+| `Package-Extension.sh`  | Package the VS Code extension             |
+| `Prepare-Extension.sh`  | Prepare extension contents for packaging  |
+| `Package-Extension.ps1` | PowerShell implementation (called by .sh) |
+| `Prepare-Extension.ps1` | PowerShell implementation (called by .sh) |
 
 ## Library
 
@@ -51,7 +54,8 @@ Shared utility modules used across scripts.
 
 | Script                     | Purpose                              |
 |----------------------------|--------------------------------------|
-| `Get-VerifiedDownload.ps1` | Download files with SHA verification |
+| `Get-VerifiedDownload.sh`  | Download files with SHA verification |
+| `Get-VerifiedDownload.ps1` | PowerShell implementation            |
 
 ## Linting Scripts
 
@@ -97,15 +101,15 @@ All scripts are designed to run both locally and in GitHub Actions workflows. Th
 
 **Local Testing**:
 
-```powershell
+```bash
 # Test PSScriptAnalyzer on changed files
-./scripts/linting/Invoke-PSScriptAnalyzer.ps1 -ChangedFilesOnly -Verbose
+bash ./scripts/linting/Invoke-PSScriptAnalyzer.sh --changed-files-only --verbose
 
 # Validate markdown frontmatter
-./scripts/linting/Validate-MarkdownFrontmatter.ps1 -Verbose
+bash ./scripts/linting/Validate-MarkdownFrontmatter.sh -Verbose
 
 # Check for language paths in URLs
-./scripts/linting/Invoke-LinkLanguageCheck.ps1 -Verbose
+bash ./scripts/linting/Invoke-LinkLanguageCheck.sh --verbose
 ```
 
 **GitHub Actions Integration**:
@@ -116,7 +120,7 @@ All scripts automatically detect GitHub Actions environment and provide appropri
 
 When adding new scripts:
 
-1. Follow PowerShell best practices (PSScriptAnalyzer compliant)
+1. Follow PowerShell best practices (PSScriptAnalyzer compliant) in the implementation
 2. Support `-Verbose` and `-Debug` parameters
 3. Add GitHub Actions integration using `LintingHelpers` module functions
 4. Include inline help with `.SYNOPSIS`, `.DESCRIPTION`, `.PARAMETER`, and `.EXAMPLE`

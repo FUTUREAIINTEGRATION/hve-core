@@ -141,33 +141,24 @@ AfterEach {
 
 ### npm Scripts
 
-| Command           | Description          |
-|-------------------|----------------------|
-| `npm run test:ps` | Run all Pester tests |
+| Command           | Description                                            |
+|-------------------|--------------------------------------------------------|
+| `npm run test:ps` | Run all Pester tests via `scripts/tests/run-pester.sh` |
 
 ### Direct Pester Invocation
 
-Run tests with default configuration:
+Use the bash wrapper (recommended):
+
+```bash
+bash ./scripts/tests/run-pester.sh
+```
+
+Run tests with custom options directly in PowerShell:
 
 ```powershell
 Invoke-Pester -Configuration (& ./scripts/tests/pester.config.ps1)
-```
-
-Run tests with code coverage:
-
-```powershell
 Invoke-Pester -Configuration (& ./scripts/tests/pester.config.ps1 -CodeCoverage)
-```
-
-Run tests in CI mode with exit codes and NUnit output:
-
-```powershell
 Invoke-Pester -Configuration (& ./scripts/tests/pester.config.ps1 -CI -CodeCoverage)
-```
-
-Run a specific test file:
-
-```powershell
 Invoke-Pester -Path ./scripts/tests/linting/Invoke-PSScriptAnalyzer.Tests.ps1
 ```
 

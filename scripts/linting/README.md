@@ -1,6 +1,6 @@
 ---
 title: Linting Scripts
-description: PowerShell scripts for code quality validation and documentation checks
+description: Linting automation with bash entrypoints calling PowerShell implementations
 author: HVE Core Team
 ms.date: 2025-11-05
 ms.topic: reference
@@ -13,13 +13,13 @@ keywords:
 estimated_reading_time: 10
 ---
 
-This directory contains PowerShell scripts for validating code quality and documentation standards in the `hve-core` repository.
+This directory contains linting automation with **bash entrypoints** that invoke the underlying PowerShell implementations for code quality and documentation standards.
 
 ## Architecture
 
 The linting scripts follow a **modular architecture** with shared helper functions:
 
-* **Wrapper Scripts** (`Invoke-*.ps1`) - Entry points that orchestrate validation logic
+* **Wrapper Scripts** (`Invoke-*.sh` / `Invoke-*.ps1`) - Entry points that orchestrate validation logic
 * **Core Scripts** - Existing validation logic (e.g., `Link-Lang-Check.ps1`, `Validate-MarkdownFrontmatter.ps1`)
 * **Shared Module** (`Modules/LintingHelpers.psm1`) - Common functions for file discovery and git operations
 * **CI Helpers** (`scripts/lib/Modules/CIHelpers.psm1`) - CI annotations, outputs, env flags, and step summaries
@@ -29,7 +29,7 @@ The linting scripts follow a **modular architecture** with shared helper functio
 
 ### PowerShell Linting
 
-#### `Invoke-PSScriptAnalyzer.ps1`
+#### `Invoke-PSScriptAnalyzer.sh`
 
 Static analysis for PowerShell scripts using PSScriptAnalyzer.
 
@@ -49,15 +49,15 @@ Static analysis for PowerShell scripts using PSScriptAnalyzer.
 
 **Usage**:
 
-```powershell
+```bash
 # Analyze all PowerShell files
-./scripts/linting/Invoke-PSScriptAnalyzer.ps1 -Verbose
+bash ./scripts/linting/Invoke-PSScriptAnalyzer.sh --verbose
 
 # Analyze only changed files
-./scripts/linting/Invoke-PSScriptAnalyzer.ps1 -ChangedFilesOnly
+bash ./scripts/linting/Invoke-PSScriptAnalyzer.sh --changed-files-only
 
 # View detailed output
-./scripts/linting/Invoke-PSScriptAnalyzer.ps1 -Verbose -Debug
+bash ./scripts/linting/Invoke-PSScriptAnalyzer.sh --verbose --config-path ./scripts/linting/PSScriptAnalyzer.psd1
 ```
 
 **GitHub Actions Integration**:
@@ -84,7 +84,7 @@ Configuration file for PSScriptAnalyzer rules.
 
 ### YAML Linting
 
-#### `Invoke-YamlLint.ps1`
+#### `Invoke-YamlLint.sh`
 
 Static analysis for GitHub Actions workflow files using actionlint.
 
@@ -107,15 +107,15 @@ Static analysis for GitHub Actions workflow files using actionlint.
 
 **Usage**:
 
-```powershell
+```bash
 # Analyze all workflow files
-./scripts/linting/Invoke-YamlLint.ps1 -Verbose
+bash ./scripts/linting/Invoke-YamlLint.sh --output-path logs/yaml-lint-results.json
 
 # Analyze only changed files
-./scripts/linting/Invoke-YamlLint.ps1 -ChangedFilesOnly
+bash ./scripts/linting/Invoke-YamlLint.sh --changed-files-only
 
 # View detailed output
-./scripts/linting/Invoke-YamlLint.ps1 -Verbose -Debug
+bash ./scripts/linting/Invoke-YamlLint.sh --changed-files-only --output-path logs/yaml-lint-results.json
 ```
 
 **GitHub Actions Integration**:
@@ -127,7 +127,7 @@ Static analysis for GitHub Actions workflow files using actionlint.
 
 ### Markdown Validation
 
-#### `Validate-MarkdownFrontmatter.ps1`
+#### `Validate-MarkdownFrontmatter.sh`
 
 Validates YAML frontmatter and footer format in markdown files.
 
@@ -158,15 +158,15 @@ Validates YAML frontmatter and footer format in markdown files.
 
 **Usage**:
 
-```powershell
+```bash
 # Validate all markdown files
-./scripts/linting/Validate-MarkdownFrontmatter.ps1
+bash ./scripts/linting/Validate-MarkdownFrontmatter.sh
 
 # Validate only changed files
-./scripts/linting/Validate-MarkdownFrontmatter.ps1 -ChangedFilesOnly
+bash ./scripts/linting/Validate-MarkdownFrontmatter.sh -ChangedFilesOnly
 
 # Skip footer validation
-./scripts/linting/Validate-MarkdownFrontmatter.ps1 -SkipFooterValidation
+bash ./scripts/linting/Validate-MarkdownFrontmatter.sh -SkipFooterValidation
 ```
 
 **GitHub Actions Integration**:
@@ -176,7 +176,7 @@ Validates YAML frontmatter and footer format in markdown files.
 * Annotations: Errors and warnings with file paths
 * Exit Code: Non-zero if validation fails
 
-#### `Invoke-LinkLanguageCheck.ps1`
+#### `Invoke-LinkLanguageCheck.sh`
 
 Detects URLs with language paths (e.g., `/en-us/`) that should be removed.
 
@@ -191,12 +191,12 @@ Detects URLs with language paths (e.g., `/en-us/`) that should be removed.
 
 **Usage**:
 
-```powershell
+```bash
 # Check all markdown files
-./scripts/linting/Invoke-LinkLanguageCheck.ps1 -Verbose
+bash ./scripts/linting/Invoke-LinkLanguageCheck.sh --verbose
 
 # View detection details
-./scripts/linting/Invoke-LinkLanguageCheck.ps1 -Debug
+bash ./scripts/linting/Invoke-LinkLanguageCheck.sh --verbose
 ```
 
 **GitHub Actions Integration**:
@@ -389,18 +389,18 @@ Markdown link checker configuration.
 
 All scripts support local testing before running in GitHub Actions:
 
-```powershell
+```bash
 # Test PSScriptAnalyzer
-./scripts/linting/Invoke-PSScriptAnalyzer.ps1 -Verbose
+bash ./scripts/linting/Invoke-PSScriptAnalyzer.sh --verbose
 
 # Test frontmatter validation
-./scripts/linting/Validate-MarkdownFrontmatter.ps1 -ChangedFilesOnly
+bash ./scripts/linting/Validate-MarkdownFrontmatter.sh -ChangedFilesOnly
 
 # Test link language check
-./scripts/linting/Invoke-LinkLanguageCheck.ps1
+bash ./scripts/linting/Invoke-LinkLanguageCheck.sh --verbose
 
 # Test markdown links
-./scripts/linting/Markdown-Link-Check.ps1
+bash ./scripts/linting/Markdown-Link-Check.sh
 
 # Test shared module
 Import-Module ./scripts/linting/Modules/LintingHelpers.psm1

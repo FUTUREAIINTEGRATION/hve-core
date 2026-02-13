@@ -2,7 +2,7 @@
 title: AI Artifacts Architecture
 description: Prompt, agent, and instruction delegation model for Copilot customizations
 author: Microsoft
-ms.date: 2026-01-22
+ms.date: 2026-02-12
 ms.topic: concept
 ---
 
@@ -155,6 +155,73 @@ graph LR
 4. Agent invokes skills for specialized utilities with executable scripts.
 
 This delegation model separates concerns. Prompts handle user interaction, agents manage orchestration, and instructions provide standards.
+
+## Repository Snapshot (hve-core)
+
+As of February 12, 2026, this repository contains:
+
+* 21 agent definitions in `.github/agents/`
+* 22 workflow definitions in `.github/workflows/`
+* 14 reusable workflows exposed via `workflow_call`
+
+### Workflow Dependency Graph
+
+The following graph shows orchestrator-to-reusable workflow relationships currently defined in `.github/workflows/`:
+
+```mermaid
+graph LR
+  pr-validation.yml --> spell-check.yml
+  pr-validation.yml --> markdown-lint.yml
+  pr-validation.yml --> table-format.yml
+  pr-validation.yml --> ps-script-analyzer.yml
+  pr-validation.yml --> yaml-lint.yml
+  pr-validation.yml --> pester-tests.yml
+  pr-validation.yml --> frontmatter-validation.yml
+  pr-validation.yml --> link-lang-check.yml
+  pr-validation.yml --> markdown-link-check.yml
+  pr-validation.yml --> dependency-pinning-scan.yml
+  pr-validation.yml --> codeql-analysis.yml
+
+  main.yml --> spell-check.yml
+  main.yml --> markdown-lint.yml
+  main.yml --> table-format.yml
+  main.yml --> dependency-pinning-scan.yml
+  main.yml --> pester-tests.yml
+  main.yml --> extension-package.yml
+
+  weekly-security-maintenance.yml --> dependency-pinning-scan.yml
+  weekly-security-maintenance.yml --> sha-staleness-check.yml
+  weekly-security-maintenance.yml --> codeql-analysis.yml
+
+  security-scan.yml --> codeql-analysis.yml
+  extension-publish.yml --> extension-package.yml
+```
+
+### Agent Purpose Matrix
+
+| Agent | Purpose |
+|---|---|
+| `ado-prd-to-wit` | Product Manager expert for analyzing PRDs and planning Azure DevOps work item hierarchies |
+| `adr-creation` | Interactive AI coaching for collaborative architectural decision record creation with guided discovery, research integration, and progressive documentation building |
+| `arch-diagram-builder` | Architecture diagram builder agent that builds high quality ASCII-art diagrams |
+| `brd-builder` | Business Requirements Document builder with guided Q&A and reference integration |
+| `doc-ops` | Autonomous documentation operations agent for pattern compliance, accuracy verification, and gap detection |
+| `gen-data-spec` | Generate comprehensive data dictionaries, machine-readable data profiles, and objective summaries for downstream analysis (EDA notebooks, dashboards) through guided discovery |
+| `gen-jupyter-notebook` | Create structured exploratory data analysis Jupyter notebooks from available data sources and generated data dictionaries |
+| `gen-streamlit-dashboard` | Develop a multi-page Streamlit dashboard |
+| `github-issue-manager` | Interactive GitHub issue management with conversational workflows for filing, navigating, and searching issues |
+| `hve-core-installer` | Decision-driven installer for HVE-Core with 6 installation methods for local, devcontainer, and Codespaces environments |
+| `memory` | Conversation memory persistence for session continuity |
+| `pr-review` | Comprehensive Pull Request review assistant ensuring code quality, security, and convention compliance |
+| `prd-builder` | Product Requirements Document builder with guided Q&A and reference integration |
+| `prompt-builder` | Prompt engineering assistant with phase-based workflow for creating and validating prompts, agents, and instructions files |
+| `rpi-agent` | Autonomous RPI orchestrator dispatching task-* agents through Research -> Plan -> Implement -> Review -> Discover phases |
+| `security-plan-creator` | Expert security architect for creating comprehensive cloud security plans |
+| `task-implementor` | Executes implementation plans from .copilot-tracking/plans with progressive tracking and change records |
+| `task-planner` | Implementation planner for creating actionable implementation plans |
+| `task-researcher` | Task research specialist for comprehensive project analysis |
+| `task-reviewer` | Reviews completed implementation work for accuracy, completeness, and convention compliance |
+| `test-streamlit-dashboard` | Automated testing for Streamlit dashboards using Playwright with issue tracking and reporting |
 
 ## Interface Contracts
 

@@ -38,16 +38,13 @@ Treat `.copilot-tracking/pr/pr-reference.xml` as the canonical diff source.
 * If the user declines, delete `pr-reference.xml` before continuing.
 * Plan to record the total line count and note it in the chat.
 * If `pr-reference.xml` is not provided, run `git fetch {{remote}} {{branch}}` using `${input:branch:origin/main}`.
-* Plan to create `pr-reference.xml` using the repository scripts that match the host environment. Avoid other commands for git status or diffs.
-* Check local scripts in `./scripts/dev-tools/` first, then fall back to the VS Code extension path `~/.vscode/extensions/ise-hve-essentials.hve-core-*/scripts/dev-tools/`.
-* Locate extension scripts when needed using the following commands:
+* Plan to create `pr-reference.xml` using the repository scripts. Avoid other commands for git status or diffs.
+* Check for `./scripts/dev-tools/Generate-PrReference.sh` first, then fall back to the VS Code extension path `~/.vscode/extensions/ise-hve-essentials.hve-core-*/scripts/dev-tools/`.
+* Locate the script when needed using the following command:
 
   ```bash
-  # Find PowerShell script
-  pwsh -c '$SCRIPT = Get-ChildItem -Path "$HOME/.vscode/extensions" -Filter "Generate-PrReference.ps1" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName; Write-Host "Found: $SCRIPT"'
-
   # Find shell script
-  find ~/.vscode/extensions -name "pr-ref-gen.sh" 2>/dev/null | head -1
+  find ~/.vscode/extensions -name "Generate-PrReference.sh" 2>/dev/null | head -1
   ```
 
 * For Unix-like shells, prefer `./scripts/dev-tools/pr-ref-gen.sh` when available or the extension path.

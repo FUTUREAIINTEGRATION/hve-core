@@ -29,5 +29,9 @@
     "./scripts/linting/schemas/docs-frontmatter.schema.json": [
       "docs/**/*.md"
     ]
-  }
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "chatgpt.openOnStartup": true
 }

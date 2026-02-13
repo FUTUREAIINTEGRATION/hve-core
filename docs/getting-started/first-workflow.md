@@ -26,7 +26,8 @@ Build a real validation script using the Research → Plan → Implement workflo
 
 You'll create:
 
-* `scripts/linting/Test-DocsReadme.ps1` - validation script
+* `scripts/linting/Test-DocsReadme.ps1` - validation script (PowerShell)
+* `scripts/linting/Test-DocsReadme.sh` - bash wrapper to run it
 * npm script entry in `package.json`
 
 **Why use RPI for this?** Multiple unknowns: existing script patterns, PowerShell conventions, npm integration, output format. Research first reduces guesswork.
@@ -78,7 +79,7 @@ From the research output, identify:
 |-------------------------|-----------------------------------------------|
 | Script location pattern | `scripts/linting/*.ps1`                       |
 | Naming convention       | `Verb-Noun.ps1` (e.g., `Test-DocsReadme.ps1`) |
-| npm script pattern      | `"name": "pwsh scripts/path.ps1"`             |
+| npm script pattern      | `"name": \"bash scripts/path.sh\"`            |
 | Exit codes              | `exit 0` = success, `exit 1` = failure        |
 
 ## Phase 2: Plan
@@ -97,7 +98,7 @@ Copy and paste this prompt (include findings from Phase 1):
 Create an implementation plan to add a README validation script.
 
 Requirements from research:
-* Script location: scripts/linting/Test-DocsReadme.ps1
+* Script location: scripts/linting/Test-DocsReadme.ps1 (PowerShell implementation) plus a bash wrapper
 * Follow PowerShell conventions (Verb-Noun naming, comment-based help)
 * Add npm script "check:docs-readme" to package.json
 * Exit 0 on success, exit 1 on failure
@@ -119,9 +120,9 @@ Task Planner creates a structured plan with:
    * Check each has `README.md`
    * Print missing folders
    * Exit with appropriate code
-
+1. Create `scripts/linting/Test-DocsReadme.sh` that shells out to the PowerShell script via `pwsh`
 1. Update `package.json`:
-   * Add `"check:docs-readme"` script
+   * Add `"check:docs-readme"` script pointing to the bash wrapper
 
 ## Phase 3: Implement
 
@@ -146,8 +147,10 @@ Plan:
    - Print missing folders with clear messaging
    - Exit 0 if all pass, exit 1 if any missing
 
-2. Update package.json
-   - Add "check:docs-readme": "pwsh scripts/linting/Test-DocsReadme.ps1"
+2. Create scripts/linting/Test-DocsReadme.sh that calls the PowerShell implementation with pwsh
+
+3. Update package.json
+   - Add "check:docs-readme": "bash scripts/linting/Test-DocsReadme.sh"
 ```
 
 ### Watch It Work

@@ -203,17 +203,17 @@ flowchart LR
 
 Workflows invoke validation through npm scripts defined in `package.json`:
 
-| npm Script         | Command                            | Used By                    |
-|--------------------|------------------------------------|----------------------------|
-| `lint:md`          | `markdownlint-cli2`                | markdown-lint.yml          |
-| `spell-check`      | `cspell`                           | spell-check.yml            |
-| `lint:frontmatter` | `Validate-MarkdownFrontmatter.ps1` | frontmatter-validation.yml |
-| `lint:md-links`    | `Markdown-Link-Check.ps1`          | markdown-link-check.yml    |
-| `lint:links`       | `Invoke-LinkLanguageCheck.ps1`     | link-lang-check.yml        |
-| `lint:yaml`        | `Invoke-YamlLint.ps1`              | yaml-lint.yml              |
-| `lint:ps`          | `Invoke-PSScriptAnalyzer.ps1`      | ps-script-analyzer.yml     |
-| `format:tables`    | `markdown-table-formatter`         | table-format.yml           |
-| `test:ps`          | `Invoke-Pester`                    | pester-tests.yml           |
+| npm Script         | Command                           | Used By                    |
+|--------------------|-----------------------------------|----------------------------|
+| `lint:md`          | `markdownlint-cli2`               | markdown-lint.yml          |
+| `spell-check`      | `cspell`                          | spell-check.yml            |
+| `lint:frontmatter` | `Validate-MarkdownFrontmatter.sh` | frontmatter-validation.yml |
+| `lint:md-links`    | `Markdown-Link-Check.sh`          | markdown-link-check.yml    |
+| `lint:links`       | `Invoke-LinkLanguageCheck.sh`     | link-lang-check.yml        |
+| `lint:yaml`        | `Invoke-YamlLint.sh`              | yaml-lint.yml              |
+| `lint:ps`          | `Invoke-PSScriptAnalyzer.sh`      | ps-script-analyzer.yml     |
+| `format:tables`    | `markdown-table-formatter`        | table-format.yml           |
+| `test:ps`          | `scripts/tests/run-pester.sh`     | pester-tests.yml           |
 
 ## Related Documentation
 

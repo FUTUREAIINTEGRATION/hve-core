@@ -78,18 +78,18 @@ jobs:
 
       - name: Prepare extension resources
         id: prepare
-        shell: pwsh
         run: |
-          Write-Host "🔧 Preparing extension for PreRelease channel..."
-          ./scripts/extension/Prepare-Extension.ps1 -Channel PreRelease
+          echo "🔧 Preparing extension for PreRelease channel..."
+          bash ./scripts/extension/Prepare-Extension.sh -Channel PreRelease
 
       - name: Package pre-release extension
         id: package
-        shell: pwsh
         run: |
-          $version = "${{ needs.validate-version.outputs.version }}"
-          Write-Host "📦 Packaging pre-release extension v$version..."
-          ./scripts/extension/Package-Extension.ps1 -Version $version -PreRelease
+          version="${{ needs.validate-version.outputs.version }}"
+          echo "📦 Packaging pre-release extension v${version}..."
+          bash ./scripts/extension/Package-Extension.sh -Version "$version" -PreRelease
+          latest_vsix=$(find extension -name 'hve-core-*.vsix' -printf '%T@ %p\n' | sort -rn | head -1 | cut -d' ' -f2)
+          echo "vsix-file=${latest_vsix}" >> "$GITHUB_OUTPUT"
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v4.4.3
@@ -103,7 +103,8 @@ jobs:
     needs: [validate-version, package]
     if: ${{ !inputs.dry-run }}
     runs-on: ubuntu-latest
-    environment: marketplace
+    environment:
+      name: marketplace
     permissions:
       contents: read
       id-token: write

@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../../../.codex"
+		},
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../genai-for-developers"
+		}
+	],
+	"settings": {
+		"java.compile.nullAnalysis.mode": "automatic"
+	}
+}

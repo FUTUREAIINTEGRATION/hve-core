@@ -44,7 +44,7 @@ Install the VS Code Extension Manager CLI:
 npm install -g @vscode/vsce
 ```
 
-Install the PowerShell-Yaml module (required for Prepare-Extension.ps1):
+Install the PowerShell-Yaml module (required by the PowerShell implementation used under the wrapper):
 
 ```powershell
 Install-Module -Name PowerShell-Yaml -Scope CurrentUser
@@ -70,7 +70,7 @@ First, update `package.json` with discovered agents, prompts, and instructions:
 
 ```bash
 # Discover components and update package.json
-pwsh ./scripts/extension/Prepare-Extension.ps1
+bash ./scripts/extension/Prepare-Extension.sh
 
 # Or use npm script
 npm run extension:prepare
@@ -90,19 +90,19 @@ Then package the extension:
 
 ```bash
 # Package using version from package.json
-pwsh ./scripts/extension/Package-Extension.ps1
+bash ./scripts/extension/Package-Extension.sh
 
 # Or use npm script
 npm run extension:package
 
 # Package with specific version
-pwsh ./scripts/extension/Package-Extension.ps1 -Version "1.0.3"
+bash ./scripts/extension/Package-Extension.sh -Version "1.0.3"
 
 # Package with dev patch number (e.g., 1.0.2-dev.123)
-pwsh ./scripts/extension/Package-Extension.ps1 -DevPatchNumber "123"
+bash ./scripts/extension/Package-Extension.sh -DevPatchNumber "123"
 
 # Package with version and dev patch number
-pwsh ./scripts/extension/Package-Extension.ps1 -Version "1.1.0" -DevPatchNumber "456"
+bash ./scripts/extension/Package-Extension.sh -Version "1.1.0" -DevPatchNumber "456"
 ```
 
 The packaging script automatically:
@@ -181,8 +181,8 @@ code --install-extension hve-core-*.vsix
 ### Update Version in `package.json`
 
 1. Manually update version in `extension/package.json`
-2. Run `scripts/extension/Prepare-Extension.ps1` to update agents/prompts/instructions
-3. Run `scripts/extension/Package-Extension.ps1` to create the `.vsix` file
+2. Run `scripts/extension/Prepare-Extension.sh` to update agents/prompts/instructions
+3. Run `scripts/extension/Package-Extension.sh` to create the `.vsix` file
 
 ### Development Builds
 
@@ -190,7 +190,7 @@ For pre-release or CI builds, use the dev patch number:
 
 ```bash
 # Creates version like 1.0.2-dev.123
-pwsh ./scripts/extension/Package-Extension.ps1 -DevPatchNumber "123"
+bash ./scripts/extension/Package-Extension.sh -DevPatchNumber "123"
 ```
 
 This temporarily modifies the version during packaging but restores it afterward.
@@ -201,7 +201,7 @@ You can override the version without modifying `package.json`:
 
 ```bash
 # Package as 1.1.0 without updating package.json
-pwsh ./scripts/extension/Package-Extension.ps1 -Version "1.1.0"
+bash ./scripts/extension/Package-Extension.sh -Version "1.1.0"
 ```
 
 ## Pre-Release Channel
@@ -223,11 +223,11 @@ Package for the pre-release channel with the `-PreRelease` switch:
 
 ```bash
 # Package for pre-release channel (includes experimental agents)
-pwsh ./scripts/extension/Package-Extension.ps1 -Version "1.1.0" -PreRelease
+bash ./scripts/extension/Package-Extension.sh -Version "1.1.0" -PreRelease
 
 # Prepare with PreRelease channel filtering first
-pwsh ./scripts/extension/Prepare-Extension.ps1 -Channel PreRelease
-pwsh ./scripts/extension/Package-Extension.ps1 -Version "1.1.0" -PreRelease
+bash ./scripts/extension/Prepare-Extension.sh -Channel PreRelease
+bash ./scripts/extension/Package-Extension.sh -Version "1.1.0" -PreRelease
 ```
 
 The `-PreRelease` switch adds `--pre-release` to the vsce command, marking the package for the Marketplace pre-release track.
